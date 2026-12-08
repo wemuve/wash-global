@@ -6,7 +6,7 @@
 ## SEO and visitor growth
 - [x] Fix missing worker-dashboard description and homepage social title; verified in preview
 - [ ] Refine homepage search title/description (awaiting approval of scan opportunity)
-- [ ] Prepare social and search growth recommendations (awaiting existing accounts and audience details)
+- [ ] Prepare TikTok and search recommendations focused on first paying customers (TikTok selected; account review in progress)
 
 ## SolarCare
 - [x] Update dedicated SolarCare title, description and Service schema; preview verified, Google reports Submitted and indexed (metadata publish pending)
