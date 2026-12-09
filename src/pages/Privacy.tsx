@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
+import { businessHoursText } from "@/data/businessHours";
 
 const Privacy = () => {
   return (
@@ -128,7 +129,7 @@ const Privacy = () => {
                 WeWash Global — D13 Antelope Close, Kabulonga, Lusaka 10101, Zambia.<br />
                 Email: <a href="mailto:booking@wewashglobal.com" className="text-secondary hover:underline">booking@wewashglobal.com</a><br />
                 Phone / WhatsApp: <a href="tel:+260768671420" className="text-secondary hover:underline">+260 768 671 420</a><br />
-                Hours: Monday–Saturday 07:00–19:00, Sunday 08:00–16:00.
+                Hours: {businessHoursText}.
               </p>
             </div>
           </div>

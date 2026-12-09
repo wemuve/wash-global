@@ -34,5 +34,5 @@
 ## Marketing plan execution
 - [x] Homepage: verified Google rating, removed unsupported jobs counter, general vs deep cleaning prices
 - [x] Removed voice assistant from quote page and customer dashboard
-- [ ] Align opening hours on site (awaiting owner-confirmed hours)
+- [x] Align advertised opening hours and search information with owner-confirmed 07:00–17:00 Monday–Saturday; retain existing Sunday hours
 - [ ] Owner actions: TikTok bio link, Google job post and review requests, personal outreach

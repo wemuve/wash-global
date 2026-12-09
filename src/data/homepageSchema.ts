@@ -1,3 +1,5 @@
+import { businessHours } from './businessHours';
+
 // Homepage-only structured data; shared business identity remains in index.html.
 export const homepageBusinessSchema = {
   "@context": "https://schema.org",
@@ -41,14 +43,14 @@ export const homepageBusinessSchema = {
         "Friday",
         "Saturday"
       ],
-      "opens": "07:00",
-      "closes": "19:00"
+      "opens": businessHours.mondayToSaturday.opens,
+      "closes": businessHours.mondayToSaturday.closes
     },
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": "Sunday",
-      "opens": "08:00",
-      "closes": "16:00"
+      "opens": businessHours.sunday.opens,
+      "closes": businessHours.sunday.closes
     }
   ],
   "priceRange": "K150 - K5000+",

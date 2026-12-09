@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Layout from '@/components/layout/Layout';
+import { businessHoursText } from '@/data/businessHours';
 import { 
   Phone, 
   Mail, 
@@ -103,7 +104,7 @@ const Contact = () => {
     {
       icon: Clock,
       label: 'Hours',
-      value: 'Mon-Sat 7am-7pm, Sun 8am-4pm',
+      value: businessHoursText,
     },
   ];
 

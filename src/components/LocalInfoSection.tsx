@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Clock, Phone, Mail, ExternalLink } from 'lucide-react';
+import { businessHours } from '@/data/businessHours';
 
 export const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=-15.387526,28.322817';
@@ -47,9 +48,9 @@ const LocalInfoSection = () => {
               <div>
                 <p className="font-medium mb-1">Opening hours</p>
                 <p className="text-sm text-muted-foreground font-light">
-                  Monday – Saturday: 07:00 – 19:00
+                  Monday – Saturday: {businessHours.mondayToSaturday.opens} – {businessHours.mondayToSaturday.closes}
                   <br />
-                  Sunday: 08:00 – 16:00
+                  Sunday: {businessHours.sunday.opens} – {businessHours.sunday.closes}
                 </p>
               </div>
             </div>
