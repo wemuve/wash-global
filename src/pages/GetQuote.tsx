@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import Layout from '@/components/layout/Layout';
 import AIPriceCalculator from '@/components/booking/AIPriceCalculator';
-import VoiceAgentButton from '@/components/dashboard/VoiceAgentButton';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, MessageCircle, Sparkles, ClipboardList, Phone, Shield } from 'lucide-react';
+import { ArrowRight, MessageCircle, Sparkles, ClipboardList, Shield } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-
-const ELEVENLABS_AGENT_ID = 'domain_pk_6939d88162dc8194a3b663d6b1565ea600f1fa0fd59a280e';
 
 const GetQuote = () => {
   const navigate = useNavigate();
@@ -67,22 +64,6 @@ const GetQuote = () => {
       {/* Calculator Section */}
       <section className="section-spacing -mt-8">
         <div className="container-wewash max-w-2xl">
-          {/* Voice Agent */}
-          <div className="mb-6 p-4 bg-card rounded-xl border border-border">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <h3 className="font-semibold flex items-center gap-2 text-foreground">
-                  <Phone className="h-5 w-5 text-primary" />
-                  Speak to Our AI Assistant
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  Get instant answers about services and pricing
-                </p>
-              </div>
-              <VoiceAgentButton agentId={ELEVENLABS_AGENT_ID} />
-            </div>
-          </div>
-          
           <AIPriceCalculator 
             onPriceCalculated={handlePriceCalculated}
             onBookNow={handleBookNow}

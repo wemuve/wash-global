@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, MessageCircle, Star } from 'lucide-react';
+import { aggregateRating } from '@/data/customerReviews';
 import bedroomAfter from '@/assets/work/bedroom-after.jpg';
 import bedroomDetail from '@/assets/work/bedroom-detail.jpg';
 
@@ -48,8 +49,8 @@ const HeroSection = () => {
 
             <div className="flex flex-wrap items-center gap-x-10 gap-y-4 pt-8 border-t border-border/40">
               <div>
-                <p className="text-2xl font-display font-semibold text-foreground">1,200+</p>
-                <p className="text-sm text-muted-foreground">jobs finished in Lusaka</p>
+                <p className="text-2xl font-display font-semibold text-foreground">Lusaka</p>
+                <p className="text-sm text-muted-foreground">crews based in Kabulonga</p>
               </div>
               <div>
                 <p className="text-2xl font-display font-semibold text-foreground">Same week</p>
@@ -57,7 +58,7 @@ const HeroSection = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Star className="h-4 w-4 text-secondary fill-secondary" />
-                <p className="text-sm text-muted-foreground">4.8 average from repeat clients</p>
+                <p className="text-sm text-muted-foreground">{aggregateRating.ratingValue} on Google from {aggregateRating.reviewCount} reviews</p>
               </div>
             </div>
           </div>

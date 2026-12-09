@@ -27,7 +27,6 @@ import {
 import { format } from 'date-fns';
 import BookingModal from '@/components/dashboard/BookingModal';
 import ProfileEditor from '@/components/dashboard/ProfileEditor';
-import VoiceAgentButton from '@/components/dashboard/VoiceAgentButton';
 import ReferralCard from '@/components/referral/ReferralCard';
 import WhatsAppCatalog from '@/components/whatsapp/WhatsAppCatalog';
 
@@ -53,7 +52,6 @@ interface Profile {
   user_type: string | null;
 }
 
-const ELEVENLABS_AGENT_ID = 'domain_pk_6939d88162dc8194a3b663d6b1565ea600f1fa0fd59a280e';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -155,7 +153,6 @@ const Dashboard = () => {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <VoiceAgentButton agentId={ELEVENLABS_AGENT_ID} />
               <Button onClick={() => navigate('/quote')} variant="outline">
                 <Calculator className="h-4 w-4 mr-2" />
                 Get AI Quote

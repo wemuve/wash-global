@@ -20,7 +20,7 @@ Most homes don't need a deep clean every week. They need a few small habits that
 9. **Do a ten-minute evening tidy.** Toys, clothes and dishes back in their place. It makes the next morning calmer.
 10. **Book a deep clean every few months.** Habits keep a home tidy; a professional deep clean resets it. That's when we reach behind furniture, inside ovens and along skirting boards.
 
-*WeWash deep cleaning starts from K550 for a one-bedroom home. Every quote is confirmed by our team before work begins.*
+*WeWash general cleaning starts from K550 and deep cleaning from K850 for a one-bedroom home. Every quote is confirmed by our team before work begins.*
 
 ---
 
@@ -60,7 +60,7 @@ A deep clean goes much better with a little preparation. None of this is require
 
 **Walk through at the end.** Before the team leaves, check the rooms together. If something was missed, it's fixed on the spot — that's part of the service.
 
-*Deep cleans start from K550 for a one-bedroom home. Book at wewashglobal.com/book-now or message us on WhatsApp.*
+*Deep cleans start from K850 for a one-bedroom home. Book at wewashglobal.com/book-now or message us on WhatsApp.*
 
 ---
 
@@ -78,7 +78,7 @@ The rains bring relief from the dust — and a new set of cleaning challenges. H
 
 **Fumigate if pests appear.** Rain drives cockroaches, ants and rodents indoors. If you see them regularly, a professional fumigation is more effective than sprays from the shop — and safer for children when done properly.
 
-*WeWash fumigation starts from K400. If mould or damp has taken hold, a deep clean is often the right reset — from K550.*
+*WeWash fumigation starts from K400. If mould or damp has taken hold, a deep clean is often the right reset — from K850.*
 
 ---
 
@@ -116,7 +116,7 @@ Not all cleaning services work the same way. A few questions up front will tell 
 
 **"Can I see real reviews?"** Look for genuine, named reviews. Ours are on our website and our Google profile, from real customers in Lusaka.
 
-*WeWash serves homes and businesses across Lusaka from our office in Kabulonga. Cleaning starts from K150 for daily maid help and K550 for a one-bedroom deep clean — always confirmed before we start, always paid after we're done.*
+*WeWash serves homes and businesses across Lusaka from our office in Kabulonga. Cleaning starts from K150 for daily maid help and K850 for a one-bedroom deep clean — always confirmed before we start, always paid after we're done.*
 
 ---
 
@@ -124,5 +124,5 @@ Not all cleaning services work the same way. A few questions up front will tell 
 
 - Each article should get its own page (e.g. /advice/how-to-hire-a-maid-lusaka) with an Article schema, and be linked from the homepage and the relevant service pages.
 - Suggested slugs: cleaning-habits-lusaka, how-to-hire-a-maid-lusaka, prepare-for-deep-clean, rainy-season-home-care, moving-house-cleaning-checklist, choosing-a-cleaning-service-lusaka.
-- Prices quoted match the current site pricing (maids from K150/day, deep clean from K550, fumigation from K400, managed maids from K2,500/month).
+- Prices quoted match the current site pricing (maids from K150/day, deep clean from K850, fumigation from K400, managed maids from K2,500/month).
 - No statistics or claims were invented; review wording before publishing.

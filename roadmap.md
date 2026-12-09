@@ -30,3 +30,9 @@
 - [x] Replace homepage and Services testimonials with the three verified Google reviews and ratings
 - [x] Add honest review and aggregate-rating structured data to homepage and Services
 - [x] Place uploaded maid image/video and facility-management hotel/window photos
+
+## Marketing plan execution
+- [x] Homepage: verified Google rating, removed unsupported jobs counter, general vs deep cleaning prices
+- [x] Removed voice assistant from quote page and customer dashboard
+- [ ] Align opening hours on site (awaiting owner-confirmed hours)
+- [ ] Owner actions: TikTok bio link, Google job post and review requests, personal outreach

@@ -21,7 +21,7 @@ const Index = () => {
     <Layout>
       <Helmet>
         <title>WeWash Zambia | Premium Cleaning, Car Detailing & Pool Services in Lusaka</title>
-        <meta name="description" content="Zambia's premium cleaning company. Deep cleaning from K550, sofa & carpet cleaning, mobile car detailing from K450, pool servicing from K800, fumigation & trained maids. Serving Lusaka — book online or WhatsApp +260768671420." />
+        <meta name="description" content="Zambia's premium cleaning company. General cleaning from K550, deep cleaning from K850, sofa & carpet cleaning, mobile car detailing from K450, pool servicing from K800, fumigation & trained maids. Serving Lusaka — book online or WhatsApp +260768671420." />
         <link rel="canonical" href="https://wewashglobal.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
