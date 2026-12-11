@@ -49,8 +49,8 @@ const HeroSection = () => {
 
             <div className="flex flex-wrap items-center gap-x-10 gap-y-4 pt-8 border-t border-border/40">
               <div>
-                <p className="text-2xl font-display font-semibold text-foreground">Lusaka</p>
-                <p className="text-sm text-muted-foreground">crews based in Kabulonga</p>
+                <p className="text-2xl font-display font-semibold text-foreground">100+</p>
+                <p className="text-sm text-muted-foreground">jobs finished</p>
               </div>
               <div>
                 <p className="text-2xl font-display font-semibold text-foreground">Same week</p>
