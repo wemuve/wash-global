@@ -64,3 +64,20 @@ export function formatBookingDate(date: string): string {
   if (Number.isNaN(parsed.getTime())) return date;
   return parsed.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
+
+/** Customer-initiated dispatch chat: WhatsApp opens a draft, never sends automatically. */
+export function buildDispatchWhatsAppUrl(booking: {
+  id: string;
+  scheduled_date: string;
+  scheduled_time: string;
+}, serviceName?: string, packageName?: string): string {
+  const message = [
+    'Hello WeWash dispatch, I have placed a booking and would like to check the arrangements.',
+    `Booking ID: ${booking.id}`,
+    serviceName ? `Service: ${serviceName}` : '',
+    packageName ? `Package: ${packageName}` : '',
+    `Date: ${formatBookingDate(booking.scheduled_date)}`,
+    `Time: ${booking.scheduled_time} (Lusaka time)`,
+  ].filter(Boolean).join('\n');
+  return `https://wa.me/260768671420?text=${encodeURIComponent(message)}`;
+}

@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
-import { formatBookingDate } from '@/lib/bookingOrder';
+import { buildDispatchWhatsAppUrl, formatBookingDate } from '@/lib/bookingOrder';
 import { Button } from '@/components/ui/button';
 import { 
   CheckCircle, 
@@ -158,17 +158,21 @@ const BookingConfirmation = () => {
           {/* Contact Info */}
           <div className="bg-card rounded-xl p-4 mb-6 text-center ring-1 ring-border">
             <p className="text-sm text-muted-foreground mb-2">
-              Questions about your booking?
+              Need to check the arrangements with our team?
             </p>
-            <a 
-              href="https://wa.me/260768671420" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Chat with us on WhatsApp
-            </a>
+            <Button asChild className="btn-primary gap-2 w-full sm:w-auto whitespace-normal h-auto min-h-11 py-3">
+              <a
+                href={buildDispatchWhatsAppUrl(booking, serviceName, packageName)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                Chat with Dispatch on WhatsApp
+              </a>
+            </Button>
+            <p className="text-xs text-muted-foreground mt-3">
+              Opens WhatsApp with your booking ID, service and time filled in. Review the message and tap Send.
+            </p>
           </div>
 
           {/* Actions */}

@@ -1,8 +1,23 @@
 import { describe, expect, it } from 'bun:test';
-import { buildQuoteOrderNotes, lusakaDate, normalizeTime } from '../src/lib/bookingOrder';
+import { buildDispatchWhatsAppUrl, buildQuoteOrderNotes, lusakaDate, normalizeTime } from '../src/lib/bookingOrder';
 import { calculatePrice } from '../src/lib/pricing';
 
 describe('booking order helpers', () => {
+  it('opens the dispatch number with the full booking reference and encoded booking details', () => {
+    const booking = { id: '12345678-1234-4567-8910-123456789012', scheduled_date: '2027-01-19', scheduled_time: '09:00' };
+    const url = new URL(buildDispatchWhatsAppUrl(booking, 'Pools & repair', 'Clean + service'));
+    expect(url.origin + url.pathname).toBe('https://wa.me/260768671420');
+    const message = url.searchParams.get('text');
+    expect(message).toContain(`Booking ID: ${booking.id}`);
+    expect(message).toContain('Service: Pools & repair');
+    expect(message).toContain('Package: Clean + service');
+    expect(message).toContain('Date: Tuesday, 19 January 2027');
+    expect(message).toContain('Time: 09:00 (Lusaka time)');
+    const withoutPackage = new URL(buildDispatchWhatsAppUrl(booking, 'General cleaning')).searchParams.get('text');
+    expect(withoutPackage).not.toContain('Package:');
+    expect(withoutPackage).not.toContain('undefined');
+  });
+
   it('normalises every time format the booking forms send to 24-hour HH:MM', () => {
     expect(normalizeTime('09:00')).toBe('09:00');
     expect(normalizeTime('9:00')).toBe('09:00');
