@@ -65,7 +65,8 @@ Deno.serve(async (req) => {
   const complete = !pageToken;
 
   // Nothing readable came back although Google says reviews exist: keep what the site already shows.
-  if (!rows.length && (totalReviewCount ?? 0) > 0) return respond({ error: 'Google returned no readable reviews' }, 502);
+  // An empty answer only counts when Google itself says the listing has no reviews.
+  if (!rows.length && !(complete && totalReviewCount === 0)) return respond({ error: 'Google returned no readable reviews' }, 502);
 
   const syncedAt = new Date().toISOString();
   if (rows.length) {
