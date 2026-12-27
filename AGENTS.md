@@ -8,3 +8,5 @@
 
 - Route-sensitive static metadata is Helmet-owned via data-rh; homepage LocalBusiness and FAQ schemas render only on the homepage, while a minimal Organization remains sitewide to keep service provider references valid.
 - Advertised business hours come from src/data/businessHours.ts for visible contact details and structured data so pages cannot drift; booking-slot availability remains separate.
+
+- Every customer booking is created through the `place_booking` database function (via `useBookingSimple`) and free times come from `get_booking_availability`; never insert into `bookings` from the browser, so slot capacity and working-hour checks cannot be bypassed.

@@ -8,6 +8,13 @@
       "when": 1794810855108,
       "tag": "0000_solarcare_private_staff_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798387922342,
+      "tag": "0001_booking_slots_and_place_booking",
+      "breakpoints": true
     }
   ]
 }

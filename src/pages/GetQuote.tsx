@@ -3,24 +3,13 @@ import Layout from '@/components/layout/Layout';
 import AIPriceCalculator from '@/components/booking/AIPriceCalculator';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, MessageCircle, Sparkles, ClipboardList, Shield } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
 const GetQuote = () => {
-  const navigate = useNavigate();
   const [calculatedPrice, setCalculatedPrice] = useState<number | null>(null);
 
   const handlePriceCalculated = (price: number) => {
     setCalculatedPrice(price);
-  };
-
-  const handleBookNow = (result: any) => {
-    navigate('/book', { 
-      state: { 
-        estimatedPrice: result.estimatedPrice,
-        serviceType: result.serviceType,
-      } 
-    });
   };
 
   return (
@@ -64,10 +53,7 @@ const GetQuote = () => {
       {/* Calculator Section */}
       <section className="section-spacing -mt-8">
         <div className="container-wewash max-w-2xl">
-          <AIPriceCalculator 
-            onPriceCalculated={handlePriceCalculated}
-            onBookNow={handleBookNow}
-          />
+          <AIPriceCalculator onPriceCalculated={handlePriceCalculated} />
         </div>
       </section>
 
@@ -98,9 +84,9 @@ const GetQuote = () => {
               <div className="w-14 h-14 rounded-2xl bg-success-light flex items-center justify-center mx-auto mb-4">
                 <Shield className="h-7 w-7 text-success" />
               </div>
-              <h3 className="font-semibold mb-2 text-foreground">3. Professional Confirmation</h3>
+              <h3 className="font-semibold mb-2 text-foreground">3. Book a Time</h3>
               <p className="text-sm text-muted-foreground">
-                Sales manager confirms final quote after workload and site assessment
+                Pick a free start time and it is held for you. Our sales manager confirms the final price before work starts
               </p>
             </div>
           </div>

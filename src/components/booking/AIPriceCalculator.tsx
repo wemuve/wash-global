@@ -4,6 +4,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import QuoteOrderForm from '@/components/booking/QuoteOrderForm';
 import SolarCareEnquiryForm from '@/components/solarcare/SolarCareEnquiryForm';
 import { SolarEnquiry } from '@/data/solarcare';
 import {
@@ -35,10 +36,9 @@ export interface EstimateResult extends PricingResult {
 
 interface AIPriceCalculatorProps {
   onPriceCalculated?: (price: number, result: EstimateResult) => void;
-  onBookNow?: (result: EstimateResult) => void;
 }
 
-const AIPriceCalculator: React.FC<AIPriceCalculatorProps> = ({ onPriceCalculated, onBookNow }) => {
+const AIPriceCalculator: React.FC<AIPriceCalculatorProps> = ({ onPriceCalculated }) => {
   const [serviceId, setServiceId] = useState('car-full');
   const [sizeId, setSizeId] = useState('small');
   const [conditionId, setConditionId] = useState('');
@@ -46,6 +46,7 @@ const AIPriceCalculator: React.FC<AIPriceCalculatorProps> = ({ onPriceCalculated
   const [serviceMode, setServiceMode] = useState<ServiceMode>('mobile');
   const [transportZoneId, setTransportZoneId] = useState('');
   const [notes, setNotes] = useState('');
+  const [ordering, setOrdering] = useState(false);
   const [solarPackage, setSolarPackage] = useState<SolarEnquiry['package']>('home');
 
   const service = useMemo(() => SERVICES.find((s) => s.id === serviceId), [serviceId]);
@@ -307,16 +308,27 @@ const AIPriceCalculator: React.FC<AIPriceCalculatorProps> = ({ onPriceCalculated
             </div>
 
             <div className="space-y-3">
-              <Button onClick={() => openWhatsApp('Hello WeWash! Please confirm this estimate:')} className="w-full btn-gold gap-2" size="lg">
-                <ClipboardCheck className="h-5 w-5" />
-                Request Final Confirmation
-              </Button>
+              {ordering ? (
+                <QuoteOrderForm
+                  estimate={estimate}
+                  details={{
+                    condition: CONDITIONS.find((c) => c.id === conditionId)?.label,
+                    serviceMode: serviceMode === 'dropoff' ? 'Customer drop-off at Kabulonga' : 'Mobile service',
+                    area: serviceMode === 'mobile' ? TRANSPORT_ZONES.find((z) => z.id === transportZoneId)?.label : undefined,
+                    notes,
+                  }}
+                />
+              ) : (
+                <Button onClick={() => setOrdering(true)} className="w-full btn-gold gap-2" size="lg">
+                  Book this estimate — choose a time <ArrowRight className="h-5 w-5" />
+                </Button>
+              )}
               <div className="grid grid-cols-2 gap-3">
+                <Button onClick={() => openWhatsApp('Hello WeWash! Please confirm this estimate:')} variant="outline" className="gap-2">
+                  <ClipboardCheck className="h-4 w-4" /> Confirm on WhatsApp
+                </Button>
                 <Button onClick={() => openWhatsApp('Hello WeWash! I have a question about this estimate:')} variant="outline" className="gap-2">
                   <MessageCircle className="h-4 w-4" /> Ask Questions
-                </Button>
-                <Button onClick={() => onBookNow?.(estimate)} variant="outline" className="gap-2">
-                  Book Now <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
             </div>

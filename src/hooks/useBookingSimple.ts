@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { normalizeTime } from '@/lib/bookingOrder';
+import type { Json } from '@/integrations/supabase/types';
 
 export interface BookingData {
   // Service info - accepts either ID or name
@@ -40,6 +42,8 @@ export interface BookingData {
   vehicle_notes?: string;
   water_available?: boolean;
   electricity_available?: boolean;
+  /** Where the order came from: website, quote or dashboard. */
+  source?: 'website' | 'quote' | 'dashboard';
 }
 
 export const useBookingSimple = () => {
@@ -52,15 +56,13 @@ export const useBookingSimple = () => {
     setError(null);
 
     try {
-      console.log('Creating booking with data:', bookingData);
-
       // Normalize field names (support both conventions)
       const customerName = (bookingData.customer_name || bookingData.customerName || '').trim();
       const customerPhone = (bookingData.customer_phone || bookingData.customerPhone || '').trim();
       const customerAddress = (bookingData.customer_address || bookingData.customerAddress || '').trim();
       const customerEmail = (bookingData.customer_email || bookingData.customerEmail || '').trim() || null;
       const scheduledDate = bookingData.scheduled_date || bookingData.scheduledDate || '';
-      const scheduledTime = bookingData.scheduled_time || bookingData.scheduledTime || '';
+      const scheduledTime = normalizeTime(bookingData.scheduled_time || bookingData.scheduledTime || '');
       
       // Validate required fields first
       if (!customerName || customerName.length < 2) {
@@ -79,60 +81,41 @@ export const useBookingSimple = () => {
         throw new Error('Please select a time');
       }
       
-      const normalizedData: Record<string, unknown> = {
-        customer_name: customerName,
-        customer_phone: customerPhone,
-        customer_email: customerEmail,
-        customer_address: customerAddress,
-        scheduled_date: scheduledDate,
-        scheduled_time: scheduledTime,
-        total_amount: bookingData.total_amount || bookingData.totalAmount || 0,
-        special_instructions: bookingData.special_instructions || bookingData.specialInstructions || null,
-        currency: bookingData.currency || 'ZMW',
-        user_id: null,
-        status: 'pending'
-      };
-      
-      // Only add service_id/package_id if they are valid UUIDs
       const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-      if (bookingData.service_id && uuidRegex.test(bookingData.service_id)) {
-        normalizedData.service_id = bookingData.service_id;
+      const vehicle: Record<string, unknown> = {};
+      const vehicleKeys = [
+        'vehicle_make', 'vehicle_model', 'vehicle_year', 'vehicle_color', 'vehicle_type',
+        'license_plate', 'parking_details', 'vehicle_notes', 'water_available', 'electricity_available',
+      ] as const;
+      for (const key of vehicleKeys) {
+        const value = bookingData[key];
+        if (value !== undefined && value !== '') vehicle[key] = value;
       }
-      if (bookingData.package_id && uuidRegex.test(bookingData.package_id)) {
-        normalizedData.package_id = bookingData.package_id;
-      }
-      
-      // Add vehicle fields if present
-      if (bookingData.vehicle_make) normalizedData.vehicle_make = bookingData.vehicle_make;
-      if (bookingData.vehicle_model) normalizedData.vehicle_model = bookingData.vehicle_model;
-      if (bookingData.vehicle_year) normalizedData.vehicle_year = bookingData.vehicle_year;
-      if (bookingData.vehicle_color) normalizedData.vehicle_color = bookingData.vehicle_color;
-      if (bookingData.vehicle_type) normalizedData.vehicle_type = bookingData.vehicle_type;
-      if (bookingData.license_plate) normalizedData.license_plate = bookingData.license_plate;
-      if (bookingData.parking_details) normalizedData.parking_details = bookingData.parking_details;
-      if (bookingData.vehicle_notes) normalizedData.vehicle_notes = bookingData.vehicle_notes;
-      if (bookingData.water_available !== undefined) normalizedData.water_available = bookingData.water_available;
-      if (bookingData.electricity_available !== undefined) normalizedData.electricity_available = bookingData.electricity_available;
 
-      console.log('Normalized booking data:', normalizedData);
-
-      // Simple direct insert - cast to any to bypass strict typing
-      const { data, error: insertError } = await supabase
-        .from('bookings')
-        .insert(normalizedData as any)
-        .select()
-        .single();
+      // The booking system checks the details, holds the chosen time and saves the booking in one step.
+      const { data: placed, error: insertError } = await supabase.rpc('place_booking', {
+        p_customer_name: customerName,
+        p_customer_phone: customerPhone,
+        p_customer_address: customerAddress,
+        p_scheduled_date: scheduledDate,
+        p_scheduled_time: scheduledTime,
+        p_total_amount: bookingData.total_amount || bookingData.totalAmount || 0,
+        p_customer_email: customerEmail ?? undefined,
+        p_special_instructions: bookingData.special_instructions || bookingData.specialInstructions || undefined,
+        p_service_id: bookingData.service_id && uuidRegex.test(bookingData.service_id) ? bookingData.service_id : undefined,
+        p_package_id: bookingData.package_id && uuidRegex.test(bookingData.package_id) ? bookingData.package_id : undefined,
+        p_source: bookingData.source || 'website',
+        p_vehicle: vehicle as Json,
+      });
 
       if (insertError) {
-        console.error('Insert error:', insertError);
         throw new Error(insertError.message);
       }
 
-      if (!data) {
+      const data = placed as Record<string, any> | null;
+      if (!data?.id) {
         throw new Error('No data returned from booking creation');
       }
-
-      console.log('Booking created successfully:', data);
 
       // Send notifications in parallel (WhatsApp admin + customer confirmation + Email)
       const notificationPromises = [];
@@ -201,11 +184,10 @@ export const useBookingSimple = () => {
 
       // Wait for all notifications (don't block on failures)
       await Promise.allSettled(notificationPromises);
-      console.log('Notifications sent');
 
       toast({
-        title: "Booking Confirmed!",
-        description: "Your service has been scheduled. We'll contact you shortly.",
+        title: "Your time is confirmed",
+        description: `${data.scheduled_date} at ${data.scheduled_time}. We'll contact you to confirm the final price.`,
       });
 
       return { success: true, booking: data };

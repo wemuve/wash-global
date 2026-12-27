@@ -36,3 +36,8 @@
 - [x] Removed voice assistant from quote page and customer dashboard
 - [x] Align advertised opening hours and search information with owner-confirmed 07:00–17:00 Monday–Saturday; retain existing Sunday hours
 - [ ] Owner actions: TikTok bio link, Google job post and review requests, personal outreach
+
+## Quote to booking
+- [x] Quote page order step: pick a free start time, place the order, see the confirmed time (tested with a real order, then removed)
+- [x] All booking forms save through one checked route with no double-booking (direct visitor saves were being refused)
+- [ ] Crew capacity per start time: using 1 until the owner answers

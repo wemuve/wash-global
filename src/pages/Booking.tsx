@@ -29,6 +29,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import TimeSlotPicker from '@/components/booking/TimeSlotPicker';
+import { MAX_BOOKING_DAYS_AHEAD, lusakaDate } from '@/lib/bookingOrder';
 import { useBookingSimple } from '@/hooks/useBookingSimple';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -48,11 +50,6 @@ const packages = [
   { id: 'standard', name: 'Standard', icon: Shield, multiplier: 1, description: 'Essential service with quality assurance' },
   { id: 'premium', name: 'Premium', icon: Star, multiplier: 1.5, description: 'Enhanced service with premium eco-friendly products' },
   { id: 'vip', name: 'VIP', icon: Crown, multiplier: 2.2, description: 'White-glove service for discerning clients' },
-];
-
-const timeSlots = [
-  '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
-  '13:00', '14:00', '15:00', '16:00', '17:00', '18:00',
 ];
 
 const Booking = () => {
@@ -305,8 +302,9 @@ const Booking = () => {
                   <Input
                     type="date"
                     value={booking.date}
-                    onChange={(e) => setBooking({ ...booking, date: e.target.value })}
-                    min={new Date().toISOString().split('T')[0]}
+                    onChange={(e) => setBooking({ ...booking, date: e.target.value, time: '' })}
+                    min={lusakaDate(0)}
+                    max={lusakaDate(MAX_BOOKING_DAYS_AHEAD)}
                     className="w-full bg-card"
                   />
                 </div>
@@ -315,21 +313,7 @@ const Booking = () => {
                     <Clock className="h-4 w-4 text-primary" />
                     Select Time
                   </Label>
-                  <div className="grid grid-cols-4 gap-2">
-                    {timeSlots.map((time) => (
-                      <button
-                        key={time}
-                        onClick={() => setBooking({ ...booking, time })}
-                        className={`p-2 rounded-lg text-sm font-medium transition-all ${
-                          booking.time === time
-                            ? 'bg-primary text-primary-foreground shadow-glow'
-                            : 'bg-card hover:bg-primary/10 border border-border'
-                        }`}
-                      >
-                        {time}
-                      </button>
-                    ))}
-                  </div>
+                  <TimeSlotPicker date={booking.date} value={booking.time} onChange={(time) => setBooking((b) => ({ ...b, time }))} />
                 </div>
               </div>
             </div>

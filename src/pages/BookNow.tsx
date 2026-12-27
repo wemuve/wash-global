@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import TimeSlotPicker from '@/components/booking/TimeSlotPicker';
+import { MAX_BOOKING_DAYS_AHEAD, lusakaDate } from '@/lib/bookingOrder';
 import { useBookingSimple } from '@/hooks/useBookingSimple';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -21,11 +23,6 @@ const serviceOptions = [
   { id: 'office', name: 'Office Cleaning', icon: Briefcase, from: 200 },
   { id: 'maids', name: 'Trained Maids', icon: Users, from: 150 },
   { id: 'swimming-pools', name: 'Swimming Pools', icon: Waves, from: 800 },
-];
-
-const timeSlots = [
-  '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
-  '13:00', '14:00', '15:00', '16:00', '17:00', '18:00',
 ];
 
 const paymentMethods = [
@@ -250,8 +247,9 @@ const BookNow = () => {
                   <Input
                     type="date"
                     value={form.date}
-                    onChange={e => update('date', e.target.value)}
-                    min={new Date().toISOString().split('T')[0]}
+                    onChange={e => setForm(f => ({ ...f, date: e.target.value, time: '' }))}
+                    min={lusakaDate(0)}
+                    max={lusakaDate(MAX_BOOKING_DAYS_AHEAD)}
                     className="bg-card"
                     required
                   />
@@ -260,22 +258,7 @@ const BookNow = () => {
                   <Label className="flex items-center gap-1.5 mb-1.5 text-sm">
                     <Clock className="h-3.5 w-3.5 text-primary" /> Time *
                   </Label>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {timeSlots.map(t => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => update('time', t)}
-                        className={`py-2 rounded-lg text-xs font-medium transition-all ${
-                          form.time === t
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-card border border-border hover:border-primary/40 text-foreground'
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
+                  <TimeSlotPicker date={form.date} value={form.time} onChange={t => update('time', t)} />
                 </div>
               </div>
             </div>

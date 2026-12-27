@@ -43,6 +43,7 @@ interface Booking {
   status: string;
   total_amount: number;
   created_at: string;
+  special_instructions?: string | null;
 }
 
 interface Lead {
@@ -431,6 +432,7 @@ const AdminDashboard = () => {
                     <TableHead>Customer</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead>Date & Time</TableHead>
+                    <TableHead>Order details</TableHead>
                     <TableHead>Amount</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Actions</TableHead>
@@ -442,6 +444,7 @@ const AdminDashboard = () => {
                       <TableCell className="font-medium">{booking.customer_name}</TableCell>
                       <TableCell><a className="text-accent underline" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${booking.customer_phone.replace(/\D/g,"").replace(/^0/,"260")}`}>{booking.customer_phone}</a></TableCell>
                       <TableCell>{booking.scheduled_date} at {booking.scheduled_time}</TableCell>
+                      <TableCell className="max-w-xs whitespace-pre-line text-xs text-muted-foreground">{booking.special_instructions || '—'}</TableCell>
                       <TableCell>ZMW {booking.total_amount}</TableCell>
                       <TableCell>
                         <span className={`px-2 py-1 rounded-full text-xs font-medium ${statusColors[booking.status] || 'bg-gray-100'}`}>

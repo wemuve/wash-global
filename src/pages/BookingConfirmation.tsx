@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
+import { formatBookingDate } from '@/lib/bookingOrder';
 import { Button } from '@/components/ui/button';
 import { 
   CheckCircle, 
@@ -27,7 +28,7 @@ const BookingConfirmation = () => {
         <div className="min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold text-foreground mb-4">No booking found</h1>
-            <Button onClick={() => navigate('/book')} className="btn-primary">
+            <Button onClick={() => navigate('/book-now')} className="btn-primary">
               Make a Booking
             </Button>
           </div>
@@ -51,7 +52,10 @@ const BookingConfirmation = () => {
               <CheckCircle className="w-12 h-12 text-success" />
             </div>
             <h1 className="text-3xl font-bold text-success mb-2">Booking Confirmed!</h1>
-            <p className="text-lg text-muted-foreground">Thank you for booking with WeWash Global</p>
+            <p className="text-lg text-foreground font-medium">
+              Your time is confirmed: {formatBookingDate(booking.scheduled_date)} at {booking.scheduled_time}
+            </p>
+            <p className="text-muted-foreground mt-1">Thank you for booking with WeWash Global</p>
           </div>
 
           {/* Booking Details Card */}
@@ -70,10 +74,12 @@ const BookingConfirmation = () => {
                 <span className="text-muted-foreground">Service</span>
                 <span className="font-medium text-foreground">{serviceName}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Package</span>
-                <span className="font-medium text-foreground">{packageName}</span>
-              </div>
+              {packageName && (
+                <div className="flex justify-between items-center">
+                  <span className="text-muted-foreground">Package</span>
+                  <span className="font-medium text-foreground">{packageName}</span>
+                </div>
+              )}
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground flex items-center gap-2">
                   <Calendar className="h-4 w-4" />
@@ -106,11 +112,11 @@ const BookingConfirmation = () => {
 
             <div className="border-t border-border my-4 pt-4">
               <div className="flex justify-between text-lg">
-                <span className="font-semibold text-foreground">Estimated Total</span>
+                <span className="font-semibold text-foreground">Starting estimate</span>
                 <span className="font-bold text-primary">ZMW {Number(booking.total_amount).toLocaleString()}</span>
               </div>
               <p className="text-sm text-muted-foreground mt-2">
-                Pay via Mobile Money after service completion
+                Our team confirms the final price before work starts. Nothing is charged now — you pay after the service.
               </p>
             </div>
           </div>
@@ -124,8 +130,8 @@ const BookingConfirmation = () => {
                   1
                 </div>
                 <div>
-                  <p className="font-medium text-foreground">WhatsApp Confirmation</p>
-                  <p className="text-sm text-muted-foreground">You'll receive a WhatsApp message with your booking details</p>
+                  <p className="font-medium text-foreground">Price confirmation</p>
+                  <p className="text-sm text-muted-foreground">We'll contact you on the number you gave to confirm the final price</p>
                 </div>
               </div>
               <div className="flex gap-3">
@@ -168,7 +174,7 @@ const BookingConfirmation = () => {
           {/* Actions */}
           <div className="flex flex-col sm:flex-row gap-4">
             <Button 
-              onClick={() => navigate('/book')}
+              onClick={() => navigate('/book-now')}
               className="btn-primary flex-1 gap-2"
             >
               Make Another Booking

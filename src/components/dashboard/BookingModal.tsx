@@ -10,6 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Calendar as CalendarIcon, Loader2, CheckCircle } from 'lucide-react';
+import { STANDARD_START_TIMES } from '@/lib/bookingOrder';
 import { useBookingSimple } from '@/hooks/useBookingSimple';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -41,10 +42,7 @@ const packages = [
   { id: 'vip', name: 'VIP Package', multiplier: 3.0 },
 ];
 
-const timeSlots = [
-  '08:00', '09:00', '10:00', '11:00', '12:00', 
-  '13:00', '14:00', '15:00', '16:00', '17:00'
-];
+const timeSlots = STANDARD_START_TIMES;
 
 const BookingModal: React.FC<BookingModalProps> = ({ 
   isOpen, 
@@ -134,6 +132,7 @@ const BookingModal: React.FC<BookingModalProps> = ({
       special_instructions: formData.specialInstructions || undefined,
       total_amount: prefilledData?.estimatedPrice || calculatePrice(),
       user_id: user?.id,
+      source: 'dashboard' as const,
     };
 
     const result = await createBooking(bookingData);

@@ -1892,11 +1892,28 @@ export type Database = {
       }
     }
     Functions: {
+      booking_slot_capacity: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      booking_slots_for: {
+        Args: { p_date: string }
+        Returns: {
+          slot: string
+        }[]
+      }
       check_vendor_suspension: {
         Args: { vendor_uuid: string }
         Returns: boolean
       }
       generate_referral_code: { Args: { user_uuid: string }; Returns: string }
+      get_booking_availability: {
+        Args: { p_date: string }
+        Returns: {
+          available: boolean
+          slot: string
+        }[]
+      }
       get_referral_code_owner: {
         Args: { code_to_check: string }
         Returns: string
@@ -1907,6 +1924,23 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      place_booking: {
+        Args: {
+          p_customer_address: string
+          p_customer_email?: string
+          p_customer_name: string
+          p_customer_phone: string
+          p_package_id?: string
+          p_scheduled_date: string
+          p_scheduled_time: string
+          p_service_id?: string
+          p_source?: string
+          p_special_instructions?: string
+          p_total_amount: number
+          p_vehicle?: Json
+        }
+        Returns: Json
       }
       update_vendor_tier: { Args: { vendor_uuid: string }; Returns: undefined }
       validate_referral_code: {
