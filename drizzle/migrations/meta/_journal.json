@@ -15,6 +15,13 @@
       "when": 1798387922342,
       "tag": "0001_booking_slots_and_place_booking",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798388278569,
+      "tag": "0002_lock_booking_slot_on_customer_update",
+      "breakpoints": true
     }
   ]
 }
