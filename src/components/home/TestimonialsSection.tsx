@@ -1,8 +1,9 @@
 import React from 'react';
 import { Star } from 'lucide-react';
-import { aggregateRating, customerReviews } from '@/data/customerReviews';
+import { useGoogleReviews } from '@/hooks/useGoogleReviews';
 
 const TestimonialsSection = () => {
+  const { reviews: customerReviews, rating: aggregateRating } = useGoogleReviews();
   return (
     <section className="py-24 md:py-32" aria-labelledby="customer-reviews-heading">
       <div className="container-wewash">
@@ -26,9 +27,9 @@ const TestimonialsSection = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border/30">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {customerReviews.map((review) => (
-            <article key={review.name} className="bg-background p-8 md:p-10">
+            <article key={review.id} className="bg-background p-8 md:p-10 border border-border/30">
               <div className="flex gap-1 mb-6" aria-label={`${review.rating} out of 5 stars`}>
                 {[...Array(5)].map((_, i) => (
                   <Star
@@ -50,7 +51,7 @@ const TestimonialsSection = () => {
                 <div>
                   <div className="text-sm font-medium text-foreground">{review.name}</div>
                   <div className="text-xs text-muted-foreground">
-                    Google review{review.truncated ? ' · visible excerpt' : ''}
+                    Google review
                   </div>
                 </div>
               </div>

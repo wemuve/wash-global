@@ -14,3 +14,5 @@
 - Growth Engine: database triggers record marketing contacts and a deduplicated event queue (`marketing_contacts`, `marketing_events`); only the staff-only `mautic-sync` function talks to Mautic, using `supabase/functions/_shared/mautic.ts`. Forms never call Mautic and marketing failures must never block an enquiry or booking; operational records stay in the app, not Mautic.
 - Visitors cannot read rows back after inserting (`leads`, `bookings`): never chain `.select()` on a visitor insert; generate the id in the browser or use a database function.
 - Tests in `tests/` run with `bun test` (they import from `bun:test`).
+
+- Reviews and the rating shown on the site come from `google_reviews` / `google_review_summary` via `useGoogleReviews`; only the scheduled `sync-google-reviews` function writes them (Google Business Profile through the connector gateway). `src/data/customerReviews.ts` holds only the offline fallback — never hardcode ratings elsewhere, so the site cannot drift from Google.

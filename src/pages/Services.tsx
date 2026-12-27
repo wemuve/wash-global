@@ -27,12 +27,13 @@ import trainedMaidAsset from '@/assets/services/trained-maid-ironing.jpeg.asset.
 import trainedMaidVideoAsset from '@/assets/services/trained-maid-ironing.mov.asset.json';
 import facilityHotelAsset from '@/assets/services/facility-hotel-corridor.jpeg.asset.json';
 import facilityWindowsAsset from '@/assets/services/facility-windows.jpeg.asset.json';
-import { aggregateRating, reviewSchema } from '@/data/customerReviews';
+import { useGoogleReviews } from '@/hooks/useGoogleReviews';
 import SolarCareContextLink from '@/components/solarcare/SolarCareContextLink';
 const poolImage = poolBuildAsset.url;
 
 
 const Services = () => {
+  const { rating: aggregateRating, reviewSchema } = useGoogleReviews();
   const navigate = useNavigate();
 
   const services = [

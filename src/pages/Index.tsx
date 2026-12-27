@@ -12,11 +12,12 @@ import TestimonialsSection from '@/components/home/TestimonialsSection';
 import LocalInfoSection from '@/components/LocalInfoSection';
 import CTASection from '@/components/home/CTASection';
 import ReferralPromoSection from '@/components/home/ReferralPromoSection';
-import { aggregateRating, reviewSchema } from '@/data/customerReviews';
+import { useGoogleReviews } from '@/hooks/useGoogleReviews';
 import AdviceSection from '@/components/home/AdviceSection';
 import { homepageBusinessSchema, homepageFaqSchema } from '@/data/homepageSchema';
 
 const Index = () => {
+  const { rating: aggregateRating, reviewSchema } = useGoogleReviews();
   return (
     <Layout>
       <Helmet>

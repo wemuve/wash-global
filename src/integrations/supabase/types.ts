@@ -241,6 +241,68 @@ export type Database = {
           },
         ]
       }
+      google_review_summary: {
+        Row: {
+          average_rating: number
+          id: boolean
+          review_count: number
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          average_rating: number
+          id?: boolean
+          review_count: number
+          synced_at?: string
+        }
+        Update: {
+          average_rating?: number
+          id?: boolean
+          review_count?: number
+          synced_at?: string
+        }
+        Relationships: []
+      }
+      google_reviews: {
+        Row: {
+          comment: string | null
+          created_at: string
+          google_review_id: string
+          id: string
+          rating: number
+          reply: string | null
+          review_updated_at: string | null
+          reviewed_at: string
+          reviewer_name: string
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          google_review_id: string
+          id?: string
+          rating: number
+          reply?: string | null
+          review_updated_at?: string | null
+          reviewed_at: string
+          reviewer_name: string
+          synced_at?: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          google_review_id?: string
+          id?: string
+          rating?: number
+          reply?: string | null
+          review_updated_at?: string | null
+          reviewed_at?: string
+          reviewer_name?: string
+          synced_at?: string
+        }
+        Relationships: []
+      }
       invoices: {
         Row: {
           billing_address: string | null

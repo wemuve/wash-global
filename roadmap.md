@@ -50,3 +50,6 @@
 - [ ] Connect a live Mautic (needs Mautic installed plus its address and API login) and test against it
 - [ ] Automatic sending on a schedule, Mautic opt-out webhooks, n8n/WhatsApp marketing flows and campaigns (need live Mautic; brief sections after 9.I were cut off in the upload)
 - [ ] job/customer events not yet covered: customer.reviewed, customer.service_due
+
+## Google reviews
+- [x] Site shows all Google reviews and Google's rating automatically (refreshed four times a day); tested with a real scheduled refresh

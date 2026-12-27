@@ -2,12 +2,13 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, MessageCircle, Star } from 'lucide-react';
-import { aggregateRating } from '@/data/customerReviews';
+import { useGoogleReviews } from '@/hooks/useGoogleReviews';
 import bedroomAfter from '@/assets/work/bedroom-after.jpg';
 import bedroomDetail from '@/assets/work/bedroom-detail.jpg';
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const { rating: aggregateRating } = useGoogleReviews();
 
   const openWhatsApp = () => {
     window.open('https://wa.me/260768671420?text=Hi WeWash, I need a cleaning quote.', '_blank');
@@ -58,7 +59,7 @@ const HeroSection = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Star className="h-4 w-4 text-secondary fill-secondary" />
-                <p className="text-sm text-muted-foreground">{aggregateRating.ratingValue} on Google from {aggregateRating.reviewCount} reviews</p>
+                <p className="text-sm text-muted-foreground">{aggregateRating.ratingValue} on Google from {aggregateRating.reviewCount} {aggregateRating.reviewCount === 1 ? 'review' : 'reviews'}</p>
               </div>
             </div>
           </div>
