@@ -36,9 +36,12 @@ export const useLeadCapture = () => {
       }
 
       // Insert lead into database
-      const { data: lead, error } = await supabase
+      // Visitors may add an enquiry but not read enquiries back, so the reference is made here.
+      const leadId = crypto.randomUUID();
+      const { error } = await supabase
         .from('leads')
         .insert({
+          id: leadId,
           customer_name: data.customerName.trim(),
           customer_phone: data.customerPhone.trim(),
           customer_email: data.customerEmail?.trim() || null,
@@ -46,9 +49,7 @@ export const useLeadCapture = () => {
           service_interest: data.serviceInterest || [],
           source: data.source || 'ai_receptionist',
           status: 'new',
-        })
-        .select()
-        .single();
+        });
 
       if (error) {
         console.error('Error capturing lead:', error);
@@ -75,8 +76,7 @@ export const useLeadCapture = () => {
         // Don't fail the lead capture if WhatsApp fails
       }
 
-      console.log('Lead captured successfully:', lead.id);
-      return { success: true, leadId: lead.id };
+      return { success: true, leadId };
     } catch (error) {
       console.error('Lead capture error:', error);
       toast({

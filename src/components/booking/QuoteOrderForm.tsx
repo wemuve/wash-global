@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import TimeSlotPicker from '@/components/booking/TimeSlotPicker';
+import MarketingConsent from '@/components/MarketingConsent';
+import { NO_MARKETING_CONSENT, recordMarketingConsent } from '@/lib/marketingConsent';
 import { useBookingSimple } from '@/hooks/useBookingSimple';
 import { formatKwacha } from '@/lib/pricing';
 import {
@@ -29,6 +31,7 @@ const QuoteOrderForm: React.FC<QuoteOrderFormProps> = ({ estimate, details }) =>
   const { createBooking, isLoading } = useBookingSimple();
   const [form, setForm] = useState({ date: '', time: '', name: '', phone: '', email: '', address: '' });
   const [agreed, setAgreed] = useState(false);
+  const [marketing, setMarketing] = useState(NO_MARKETING_CONSENT);
 
   const update = (key: keyof typeof form, value: string) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -59,6 +62,7 @@ const QuoteOrderForm: React.FC<QuoteOrderFormProps> = ({ estimate, details }) =>
     queryClient.invalidateQueries({ queryKey: ['booking-availability'] });
 
     if (result.success) {
+      void recordMarketingConsent(form.phone, marketing, 'quote_order');
       navigate('/booking-confirmation', {
         state: { booking: result.booking, serviceName: estimate.serviceLabel },
       });
@@ -138,6 +142,8 @@ const QuoteOrderForm: React.FC<QuoteOrderFormProps> = ({ estimate, details }) =>
           starting estimate; the final price is confirmed before work starts, and I pay after the service.
         </span>
       </label>
+
+      <MarketingConsent value={marketing} onChange={setMarketing} />
 
       <Button type="submit" disabled={!isValid || isLoading} className="w-full btn-gold gap-2" size="lg">
         {isLoading ? (

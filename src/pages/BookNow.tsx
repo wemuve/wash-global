@@ -1,3 +1,5 @@
+import MarketingConsent from '@/components/MarketingConsent';
+import { NO_MARKETING_CONSENT, recordMarketingConsent } from '@/lib/marketingConsent';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Layout from '@/components/layout/Layout';
@@ -47,6 +49,7 @@ const BookNow = () => {
     payment: '',
   });
   const [agreed, setAgreed] = useState(false);
+  const [marketing, setMarketing] = useState(NO_MARKETING_CONSENT);
 
   const selectedService = serviceOptions.find(s => s.id === form.service);
   const selectedPayment = paymentMethods.find(p => p.id === form.payment);
@@ -93,6 +96,7 @@ const BookNow = () => {
     });
 
     if (result.success) {
+      void recordMarketingConsent(form.phone, marketing, 'book_now');
       navigate('/booking-confirmation', {
         state: {
           booking: result.booking,
@@ -331,6 +335,8 @@ const BookNow = () => {
                 confirmed before work starts, and I pay after the service.
               </span>
             </label>
+
+            <MarketingConsent value={marketing} onChange={setMarketing} />
 
             {/* Submit */}
             <Button

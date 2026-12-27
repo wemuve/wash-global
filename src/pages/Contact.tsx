@@ -17,6 +17,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import MarketingConsent from '@/components/MarketingConsent';
+import { NO_MARKETING_CONSENT, recordMarketingConsent } from '@/lib/marketingConsent';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -27,6 +29,8 @@ const Contact = () => {
     phone: '',
     message: '',
   });
+
+  const [marketing, setMarketing] = useState(NO_MARKETING_CONSENT);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,6 +47,8 @@ const Contact = () => {
       });
 
       if (error) throw error;
+
+      void recordMarketingConsent(form.phone, marketing, 'contact_form');
 
       // Send email notification to booking@wewashglobal.com
       try {
@@ -70,6 +76,7 @@ const Contact = () => {
       });
 
       setForm({ name: '', email: '', phone: '', message: '' });
+      setMarketing(NO_MARKETING_CONSENT);
     } catch (error) {
       console.error('Contact form error:', error);
       toast({
@@ -204,6 +211,7 @@ const Contact = () => {
                     className="bg-card"
                   />
                 </div>
+                <MarketingConsent value={marketing} onChange={setMarketing} />
                 <Button 
                   type="submit" 
                   className="btn-primary w-full gap-2"

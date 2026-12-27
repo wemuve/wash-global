@@ -22,6 +22,20 @@
       "when": 1798388278569,
       "tag": "0002_lock_booking_slot_on_customer_update",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798390216156,
+      "tag": "0003_growth_engine_contacts_and_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798390354831,
+      "tag": "0004_growth_engine_policy_tuning",
+      "breakpoints": true
     }
   ]
 }

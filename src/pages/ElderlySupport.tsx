@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { HeartHandshake, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { useLeadCapture } from '@/hooks/useLeadCapture';
+import MarketingConsent from '@/components/MarketingConsent';
+import { NO_MARKETING_CONSENT, recordMarketingConsent } from '@/lib/marketingConsent';
 
 const helpsWith = [
   'Companionship and conversation',
@@ -32,6 +34,7 @@ const ElderlySupport = () => {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+  const [marketing, setMarketing] = useState(NO_MARKETING_CONSENT);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +46,10 @@ const ElderlySupport = () => {
       serviceInterest: ['Elderly Home Support (waitlist)'],
       source: 'elderly_support_waitlist',
     });
-    if (res.success) setSent(true);
+    if (res.success) {
+      void recordMarketingConsent(phone, marketing, 'elderly_support_waitlist');
+      setSent(true);
+    }
   };
 
   return (
@@ -119,6 +125,7 @@ const ElderlySupport = () => {
               <Input placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
               <Input placeholder="Phone or WhatsApp number" value={phone} onChange={(e) => setPhone(e.target.value)} required maxLength={20} />
               <Textarea placeholder="What kind of help would be useful? (optional)" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={1000} />
+              <MarketingConsent value={marketing} onChange={setMarketing} showEmail={false} />
               <Button type="submit" className="btn-gold" disabled={isLoading}>
                 {isLoading ? 'Sending…' : 'Add me to the list'}
               </Button>

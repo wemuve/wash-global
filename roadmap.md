@@ -41,3 +41,12 @@
 - [x] Quote page order step: pick a free start time, place the order, see the confirmed time (tested with a real order, then removed)
 - [x] All booking forms save through one checked route with no double-booking (direct visitor saves were being refused)
 - [ ] Crew capacity per start time: using 1 until the owner answers
+
+## Growth Engine (Mautic)
+- [x] Marketing contacts, permissions and a once-only business event queue fed by enquiries, bookings, quotes and invoices
+- [x] Optional marketing permission on Contact, Elderly Support, SolarCare, quote order and Book Now forms
+- [x] Staff-only Mautic sync with duplicate checks and retries; admin Growth Engine tab
+- [x] Tested: unit tests, five forms as a visitor, access rules, admin tab (temporary test admin)
+- [ ] Connect a live Mautic (needs Mautic installed plus its address and API login) and test against it
+- [ ] Automatic sending on a schedule, Mautic opt-out webhooks, n8n/WhatsApp marketing flows and campaigns (need live Mautic; brief sections after 9.I were cut off in the upload)
+- [ ] job/customer events not yet covered: customer.reviewed, customer.service_due

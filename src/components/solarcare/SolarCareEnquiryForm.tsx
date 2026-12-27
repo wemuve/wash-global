@@ -7,6 +7,8 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
+import MarketingConsent from '@/components/MarketingConsent';
+import { NO_MARKETING_CONSENT, recordMarketingConsent } from '@/lib/marketingConsent';
 import { CheckCircle2, Send, MessageCircle, Upload } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { solarPackages, installationTypes, serviceFrequencies, solarEnquirySchema, solarEnquirySource, validateSolarPhoto, SolarEnquiry } from '@/data/solarcare';
@@ -33,6 +35,7 @@ export default function SolarCareEnquiryForm({ preferredPackage, onPackageChange
       {errors[field] && <p id={`solar-${field}-error`} className="text-sm text-destructive">{errors[field]}</p>}
     </div>
   );
+  const [marketing, setMarketing] = useState(NO_MARKETING_CONSENT);
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (busy) return;
@@ -58,6 +61,7 @@ export default function SolarCareEnquiryForm({ preferredPackage, onPackageChange
         throw new Error('Unable to connect. Please try again or contact us on WhatsApp.');
       }
       if (!data?.success || !data.reference) throw new Error('Your enquiry could not be saved. Please try again.');
+      void recordMarketingConsent(parsed.data.phone, marketing, 'solarcare_enquiry');
       setReference(data.reference);
       trackSolarCare('assessment_submitted', { package: preferredPackage, installation_type: parsed.data.installationType });
       const source = solarEnquirySource(parsed.data);
@@ -116,6 +120,7 @@ export default function SolarCareEnquiryForm({ preferredPackage, onPackageChange
       <div className="space-y-2"><Label htmlFor="solar-photo" className="flex items-center gap-2"><Upload className="h-4 w-4" />Site photo (optional)</Label><Input id="solar-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => { const file = event.target.files?.[0]; setPhoto(file || null); setFailure(file && !validateSolarPhoto(file.size, file.type) ? 'Choose a JPG, PNG or WebP photo no larger than 5 MB.' : ''); }} /><p className="text-xs text-muted-foreground">JPG, PNG or WebP, up to 5 MB. Your photo is private and used only to assess this enquiry.</p></div>
       <div className="flex gap-3 items-start"><Checkbox id="solar-consent" checked={form.consent} onCheckedChange={value => set('consent', value === true)} /><Label htmlFor="solar-consent" className="text-sm leading-relaxed font-normal">I agree that WeWash may contact me about this enquiry and use these details for assessment, as described in the <Link to="/privacy" className="underline text-secondary">Privacy Policy</Link>.</Label></div>
       {errors.consent && <p className="text-sm text-destructive">{errors.consent}</p>}
+      <MarketingConsent value={marketing} onChange={setMarketing} />
       {failure && <p role="alert" className="text-sm text-destructive">{failure}</p>}
       {estimatorMode && <Button type="button" variant="outline" className="w-full h-auto whitespace-normal" disabled={busy} onClick={getEstimate}>{busy ? 'Checking approved pricing…' : 'Check SolarCare estimate'}</Button>}
       {estimatorMode && estimate && <div role="status" className="border-t border-border py-5 space-y-4">

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/layout/Layout';
 import SolarCarePricingAdmin from '@/components/solarcare/SolarCarePricingAdmin';
+import GrowthEnginePanel from '@/components/admin/GrowthEnginePanel';
 import { 
   LayoutDashboard, 
   Calendar, 
@@ -255,6 +256,7 @@ const AdminDashboard = () => {
     { id: 'leads', name: 'Leads', icon: UserPlus },
     { id: 'vendors', name: 'Vendors', icon: Users },
     { id: 'solarcare-pricing', name: 'SolarCare Pricing', icon: DollarSign },
+    { id: 'growth-engine', name: 'Growth Engine', icon: RefreshCw },
   ];
 
   const statusColors: Record<string, string> = {
@@ -584,6 +586,7 @@ const AdminDashboard = () => {
           )}
 
           {activeTab === 'solarcare-pricing' && <SolarCarePricingAdmin />}
+          {activeTab === 'growth-engine' && <GrowthEnginePanel />}
           {/* Vendors Tab */}
           {activeTab === 'vendors' && (
             <div className="bg-background rounded-xl shadow-card overflow-hidden">

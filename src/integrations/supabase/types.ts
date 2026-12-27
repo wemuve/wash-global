@@ -639,6 +639,154 @@ export type Database = {
           },
         ]
       }
+      marketing_contacts: {
+        Row: {
+          company_name: string | null
+          consent_at: string | null
+          consent_source: string | null
+          consent_version: string | null
+          created_at: string
+          customer_type: string | null
+          email: string | null
+          email_marketing_ok: boolean
+          first_name: string | null
+          id: string
+          last_interaction_at: string
+          last_name: string | null
+          lead_source: string | null
+          lifecycle_stage: string
+          location: string | null
+          mautic_contact_id: number | null
+          mautic_synced_at: string | null
+          opted_out_at: string | null
+          phone_e164: string
+          preferred_channel: string | null
+          service_interests: string[]
+          updated_at: string
+          whatsapp_marketing_ok: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          company_name?: string | null
+          consent_at?: string | null
+          consent_source?: string | null
+          consent_version?: string | null
+          created_at?: string
+          customer_type?: string | null
+          email?: string | null
+          email_marketing_ok?: boolean
+          first_name?: string | null
+          id?: string
+          last_interaction_at?: string
+          last_name?: string | null
+          lead_source?: string | null
+          lifecycle_stage?: string
+          location?: string | null
+          mautic_contact_id?: number | null
+          mautic_synced_at?: string | null
+          opted_out_at?: string | null
+          phone_e164: string
+          preferred_channel?: string | null
+          service_interests?: string[]
+          updated_at?: string
+          whatsapp_marketing_ok?: boolean
+        }
+        Update: {
+          company_name?: string | null
+          consent_at?: string | null
+          consent_source?: string | null
+          consent_version?: string | null
+          created_at?: string
+          customer_type?: string | null
+          email?: string | null
+          email_marketing_ok?: boolean
+          first_name?: string | null
+          id?: string
+          last_interaction_at?: string
+          last_name?: string | null
+          lead_source?: string | null
+          lifecycle_stage?: string
+          location?: string | null
+          mautic_contact_id?: number | null
+          mautic_synced_at?: string | null
+          opted_out_at?: string | null
+          phone_e164?: string
+          preferred_channel?: string | null
+          service_interests?: string[]
+          updated_at?: string
+          whatsapp_marketing_ok?: boolean
+        }
+        Relationships: []
+      }
+      marketing_events: {
+        Row: {
+          attempts: number
+          contact_id: string | null
+          dedupe_key: string
+          event_type: string
+          id: string
+          last_error: string | null
+          locked_at: string | null
+          next_attempt_at: string
+          occurred_at: string
+          payload: NonNullable<Json>
+          reference_id: string | null
+          reference_type: string | null
+          service_category: string | null
+          source_system: string
+          status_value: string | null
+          sync_status: string
+          synced_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          contact_id?: string | null
+          dedupe_key: string
+          event_type: string
+          id?: string
+          last_error?: string | null
+          locked_at?: string | null
+          next_attempt_at?: string
+          occurred_at?: string
+          payload?: NonNullable<Json>
+          reference_id?: string | null
+          reference_type?: string | null
+          service_category?: string | null
+          source_system?: string
+          status_value?: string | null
+          sync_status?: string
+          synced_at?: string | null
+        }
+        Update: {
+          attempts?: number
+          contact_id?: string | null
+          dedupe_key?: string
+          event_type?: string
+          id?: string
+          last_error?: string | null
+          locked_at?: string | null
+          next_attempt_at?: string
+          occurred_at?: string
+          payload?: NonNullable<Json>
+          reference_id?: string | null
+          reference_type?: string | null
+          service_category?: string | null
+          source_system?: string
+          status_value?: string | null
+          sync_status?: string
+          synced_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_events_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "marketing_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string
@@ -1925,6 +2073,60 @@ export type Database = {
         }
         Returns: boolean
       }
+      marketing_claim_events: {
+        Args: { p_limit?: number }
+        Returns: {
+          attempts: number
+          contact_id: string | null
+          dedupe_key: string
+          event_type: string
+          id: string
+          last_error: string | null
+          locked_at: string | null
+          next_attempt_at: string
+          occurred_at: string
+          payload: NonNullable<Json>
+          reference_id: string | null
+          reference_type: string | null
+          service_category: string | null
+          source_system: string
+          status_value: string | null
+          sync_status: string
+          synced_at: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "marketing_events"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      marketing_log_event: {
+        Args: {
+          p_contact: string
+          p_key: string
+          p_payload: Json
+          p_ref_id: string
+          p_ref_type: string
+          p_service: string
+          p_status: string
+          p_type: string
+        }
+        Returns: undefined
+      }
+      marketing_upsert_contact: {
+        Args: {
+          p_company: string
+          p_customer_type: string
+          p_email: string
+          p_name: string
+          p_phone: string
+          p_services: string[]
+          p_source: string
+        }
+        Returns: string
+      }
+      normalize_phone_e164: { Args: { p_phone: string }; Returns: string }
       place_booking: {
         Args: {
           p_customer_address: string
@@ -1941,6 +2143,16 @@ export type Database = {
           p_vehicle?: Json
         }
         Returns: Json
+      }
+      record_marketing_consent: {
+        Args: {
+          p_email_ok: boolean
+          p_phone: string
+          p_source: string
+          p_version: string
+          p_whatsapp_ok: boolean
+        }
+        Returns: boolean
       }
       update_vendor_tier: { Args: { vendor_uuid: string }; Returns: undefined }
       validate_referral_code: {
